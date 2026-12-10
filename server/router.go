@@ -34,6 +34,13 @@ func NewRouter() *gin.Engine {
 		v1.GET("user/detail", api.UserDetail)
 		v1.GET("user/list", api.UserList)
 
+		//文章管理模块
+		//v1.POST("article/create", api.ArticleCreate)
+		//v1.GET("article/list", api.ArticleList)
+		//v1.GET("article/detail", api.ArticleDetail)
+		//v1.POST("article/update", api.ArticleUpdate)
+		//v1.DELETE("article/delete", api.ArticleDelete)
+
 		// Routes that require login protection.
 		auth := v1.Group("")
 		auth.Use(middleware.AuthRequired())
