@@ -3,6 +3,7 @@ Tag:
   min: "不够长"
   max: "太长"
 Field:
+  ID: "用户ID"
   Name: "名称"
   Nickname: "用户昵称"
   UserName: "用户名"

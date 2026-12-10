@@ -30,6 +30,49 @@ func UserLogin(c *gin.Context) {
 	}
 }
 
+func UserShow(c *gin.Context) {
+	var service service.UserShowService
+	if err := c.ShouldBindUri(&service); err == nil {
+		res := service.Show()
+		c.JSON(200, res)
+	} else {
+		c.JSON(200, ErrorResponse(err))
+	}
+}
+
+func UserDetail(c *gin.Context) {
+	var service service.UserDetailService
+	if err := c.ShouldBindQuery(&service); err == nil {
+		res := service.DetailById()
+		c.JSON(200, res)
+	} else {
+		c.JSON(200, ErrorResponse(err))
+	}
+}
+
+// UserShow returns the user with the given ID.
+
+//func UserShow(c *gin.Context) {
+//	var svc service.UserShowService
+//	if err := c.ShouldBindUri(&svc); err == nil {
+//		res := svc.Show()
+//		c.JSON(200, res)
+//	} else {
+//		c.JSON(200, ErrorResponse(err))
+//	}
+//}
+
+// UserList returns a paginated user list.
+func UserList(c *gin.Context) {
+	var svc service.UserListService
+	if err := c.ShouldBindQuery(&svc); err == nil {
+		res := svc.List()
+		c.JSON(200, res)
+	} else {
+		c.JSON(200, ErrorResponse(err))
+	}
+}
+
 // UserMe returns the user profile.
 func UserMe(c *gin.Context) {
 	user := CurrentUser(c)

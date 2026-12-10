@@ -28,6 +28,12 @@ func NewRouter() *gin.Engine {
 		// User login
 		v1.POST("user/login", api.UserLogin)
 
+		// Public user read APIs. Static routes such as user/me take
+		// precedence over the user/:id parameter route.
+		v1.GET("user/:id", api.UserShow)
+		v1.GET("user/detail", api.UserDetail)
+		v1.GET("user/list", api.UserList)
+
 		// Routes that require login protection.
 		auth := v1.Group("")
 		auth.Use(middleware.AuthRequired())

@@ -29,6 +29,8 @@ const (
 	CodeCheckLogin = 401
 	// CodeNoRightErr means unauthorized access.
 	CodeNoRightErr = 403
+	// CodeNotFound means the requested resource does not exist.
+	CodeNotFound = 404
 	// CodeDBError means a database operation failed.
 	CodeDBError = 50001
 	// CodeEncryptError means encryption failed.
@@ -36,6 +38,13 @@ const (
 	// CodeParamErr means a parameter error.
 	CodeParamErr = 40001
 )
+
+// Pagination is the pagination metadata shared by list responses.
+type Pagination struct {
+	Page     int   `json:"page"`
+	PageSize int   `json:"page_size"`
+	Total    int64 `json:"total"`
+}
 
 // CheckLogin checks whether the user is logged in.
 func CheckLogin() Response {

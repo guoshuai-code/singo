@@ -33,6 +33,17 @@ func GetUser(ID interface{}) (User, error) {
 	return user, result.Error
 }
 
+func DeleteUser(ID interface{}) error {
+	result := DB.Delete(User{}, ID)
+	return result.Error
+}
+
+func DetailById(ID interface{}) (User, error) {
+	var user User
+	result := DB.First(&user, ID)
+	return user, result.Error
+}
+
 // SetPassword sets the password.
 func (user *User) SetPassword(password string) error {
 	bytes, err := bcrypt.GenerateFromPassword([]byte(password), PassWordCost)

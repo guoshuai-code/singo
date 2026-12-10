@@ -30,3 +30,21 @@ func BuildUserResponse(user model.User) Response {
 		Data: BuildUser(user),
 	}
 }
+
+// UserList is the paginated user list payload.
+type UserList struct {
+	Users      []User     `json:"users"`
+	Pagination Pagination `json:"pagination"`
+}
+
+// BuildUserListResponse serializes a paginated user list response.
+func BuildUserListResponse(users []model.User, pagination Pagination) Response {
+	list := UserList{
+		Users:      make([]User, 0, len(users)),
+		Pagination: pagination,
+	}
+	for _, user := range users {
+		list.Users = append(list.Users, BuildUser(user))
+	}
+	return Response{Data: list}
+}
