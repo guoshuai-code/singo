@@ -9,4 +9,6 @@ Field:
   UserName: "用户名"
   Password: "密码"
   PasswordConfirm: "密码校验"
+  Title: "标题"
+  Content: "内容"
   

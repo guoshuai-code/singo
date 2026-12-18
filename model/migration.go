@@ -4,5 +4,5 @@ package model
 
 func migration() {
 	// Auto migration mode.
-	_ = DB.AutoMigrate(&User{})
+	_ = DB.AutoMigrate(&User{}, &Article{})
 }
