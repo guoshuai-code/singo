@@ -1,6 +1,5 @@
 # singo
 
-基于 [Gin](https://github.com/gin-gonic/gin) 的 Go 练习项目，fork 自 [Gourouting/singo](https://github.com/Gourouting/singo)，用于练习 RESTful API 开发。
 
 ## 技术栈
 
