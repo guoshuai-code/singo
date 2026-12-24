@@ -46,6 +46,8 @@ func NewRouter() *gin.Engine {
 			auth.GET("article/detail", api.ArticleDetail)
 			auth.POST("article/update", api.ArticleUpdate)
 			auth.DELETE("article/delete", api.ArticleDelete)
+
+
 		}
 	}
 	return r
